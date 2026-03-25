@@ -1,0 +1,260 @@
+/* ═══════════════════════════════════════════════════════════
+   Dashboard CSS Module
+   Replaces the massive inline <style> block from the original.
+   CSS custom-properties are set on .root via JS so every
+   colour/shadow/radius token is themeable at runtime.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes barFill {
+  from { width: 0; }
+  to   { width: var(--w); }
+}
+
+/* ── Layout ── */
+.root {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Archivo", sans-serif;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 2px 0 16px rgba(99, 102, 241, 0.05);
+}
+
+.sidebarLogo {
+  padding: 28px 20px 22px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 18px 12px;
+  flex: 1;
+}
+
+.navLabel {
+  padding: 0 8px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.navBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  font-size: 14px;
+  background: transparent;
+  font-family: "Archivo", sans-serif;
+}
+
+.navBtn:hover:not(.navBtnActive) {
+  opacity: 0.85;
+}
+
+.navBtnActive {
+  font-weight: 600;
+}
+
+.navIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+/* ── Main area ── */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  flex-shrink: 0;
+  z-index: 10;
+  box-shadow: 0 1px 8px rgba(99, 102, 241, 0.05);
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px;
+  background-image: radial-gradient(var(--dot-color, #e2e8f0) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Scrollbar ── */
+.content::-webkit-scrollbar { width: 5px; }
+.content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+.content::-webkit-scrollbar-thumb:hover { background: var(--primary-mid); }
+.content::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Card hover ── */
+.cardHover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cardHover:hover {
+  transform: translateY(-3px);
+}
+
+/* ── Buttons ── */
+.btnPrimary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  border: none;
+  transition: all 0.2s ease;
+  font-family: "Archivo", sans-serif;
+}
+.btnPrimary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+.btnPrimary:active:not(:disabled) { transform: none; }
+.btnPrimary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btnSecondary {
+  transition: all 0.2s ease;
+  font-family: "Archivo", sans-serif;
+}
+.btnSecondary:hover {
+  opacity: 0.85;
+}
+
+/* ── Filter pills ── */
+.filterPill {
+  padding: 7px 18px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: "Archivo", sans-serif;
+  text-transform: capitalize;
+}
+
+.filterPillActive {
+  font-weight: 600;
+}
+
+/* ── Row hover ── */
+.rowHover {
+  transition: background 0.18s;
+}
+
+/* ── Progress bar ── */
+.progBar {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 16px;
+}
+.progFill {
+  height: 100%;
+  border-radius: 2px;
+  animation: barFill 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Spinner ── */
+.spinner {
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Skeleton ── */
+.skeleton {
+  animation: pulse 1.5s infinite;
+}
+
+/* ── Animations on mount ── */
+.fadeIn  { animation: fadeIn 0.4s ease both; }
+.scaleIn { animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.slideIn { animation: slideIn 0.35s ease both; }
+
+/* ── Input focus ring ── */
+.inputFocus:focus {
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* ── Overlay / Modal backdrop ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 100;
+  padding: 40px 24px;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.2s ease;
+  overflow-y: auto;
+}
+
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+/* ── Responsive: collapse sidebar on narrow screens ── */
+@media (max-width: 900px) {
+  .sidebar { width: 68px; }
+  .sidebarLogo span,
+  .navBtn span:not(.navIcon),
+  .sidebarUser { display: none; }
+  .header { padding: 12px 16px; }
+  .content { padding: 16px; }
+}
